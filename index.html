@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241046">
+<title>Anuj Sharma's Diary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Layout: a colourful scrapbook. Rainbow-bound cover, two big colour boxes, a rainbow A-Z strip on the left, taped polaroids on the right. */
+:root{
+  --ink:#2b1f3d;--ink-soft:#6b5b84;
+  --paper:#fffaf3;--night:#241046;--night-2:#3a1a6e;
+  --pink:#ff4f8b;--coral:#ff7a45;--sun:#ffc83d;--teal:#14b8a6;--blue:#3b82f6;--violet:#8b5cf6;
+  --line:#eadff5;
+  --font-head:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --font-hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --font-script:'Dancing Script','Brush Script MT','Segoe Script',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background-color:var(--night);background-image:radial-gradient(circle at 12% 8%,#6d2fc4 0,transparent 42%),radial-gradient(circle at 90% 92%,#d63a78 0,transparent 42%);font-family:var(--font-body);color:var(--ink);min-height:100vh;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{position:relative;display:flex;flex-direction:column;max-width:960px;min-width:0;margin:0 auto;min-height:calc(100vh - 32px);background-color:#c2336b;background-image:var(--mosaic,linear-gradient(135deg,#ff4f8b,#8b5cf6 55%,#14b8a6));background-size:400px 400px;border-radius:22px;padding:74px 16px 44px 42px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;overflow:clip}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;z-index:3;background:radial-gradient(circle at 13px 16px,var(--paper) 0 5px,transparent 5.5px) 0 0/26px 38px repeat-y,rgba(36,16,70,.62)}
+.sheet{position:relative;z-index:1;flex:1;min-width:0;background-color:var(--paper);background-image:var(--pattern,none);background-size:240px 240px;border-radius:26px;padding:26px 20px;box-shadow:0 6px 18px rgba(36,16,70,.35)}
+.decor{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;pointer-events:none}
+.d{position:absolute;display:block;overflow:visible;pointer-events:none;transform:rotate(var(--r,0deg))}
+.d.bob{animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-7px) rotate(var(--r,0deg))}}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;padding:11px 22px;border-radius:30px;box-shadow:0 4px 0 rgba(36,16,70,.28);transition:transform .12s}
+button:active{transform:translateY(2px)}
+button.light{background:#fff;color:var(--violet);border:2px solid var(--violet);box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* cover */
+.page.cover{align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+.stage{position:relative;z-index:1;width:min(100%,540px)}
+.frame{position:relative;z-index:1;background:var(--paper);border-radius:50%;padding:70px 44px 64px;box-shadow:0 10px 30px rgba(36,16,70,.4)}
+.frame::after{content:"";position:absolute;left:12px;right:12px;top:12px;bottom:12px;border:3px dotted #a89880;border-radius:50%;pointer-events:none}
+.cover .welcome{font-family:var(--font-hand);font-size:1.9rem;font-weight:700;color:var(--coral);line-height:1}
+.cover h1{font-family:var(--font-script);font-weight:700;font-size:clamp(2.3rem,9vw,3.6rem);line-height:1.05;margin:4px 0 6px;color:#5a1f7a;text-wrap:balance}
+.cover .sub{font-family:var(--font-hand);font-size:1.7rem;font-weight:700;color:var(--ink-soft);margin-bottom:14px;line-height:1.1}
+.cover .batch{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;letter-spacing:2px;font-size:.78rem;padding:7px 16px;border-radius:20px;margin-bottom:20px;line-height:1.4}
+#open{background:var(--pink);color:#fff;font-size:1.15rem;font-family:var(--font-head);padding:13px 30px;box-shadow:0 6px 0 #b82a5f}
+#coverOut{position:relative;z-index:1;margin-top:22px}
+.pwhint{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;max-width:380px;padding:10px 12px;border-radius:14px;background:#fff3c4;color:var(--ink);font-weight:700}
+.pwhint b{background:#fff;padding:2px 10px;border-radius:10px;letter-spacing:.5px}
+.pwhint button{padding:4px 12px;font-size:.8rem}
+/* headings */
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(1.8rem,6vw,2.5rem);text-align:center;margin:12px 0 6px;color:var(--night-2)}
+.hint{text-align:center;color:var(--ink-soft);margin-bottom:18px;font-size:.95rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+/* two boxes */
+.chapters{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));margin:26px 0}
+.chapter{position:relative;color:#fff;border-radius:28px;padding:34px 16px 30px;font-family:var(--font-head);font-size:1rem;font-weight:500;box-shadow:0 10px 0 rgba(36,16,70,.2);transition:transform .15s}
+.chapter.teachers{background:linear-gradient(145deg,#ff9a3c,#ff4f8b)}
+.chapter.students{background:linear-gradient(145deg,#14b8a6,#3b82f6)}
+.chapter:hover{transform:translateY(-4px) rotate(-1deg)}
+.chapter .icon{display:grid;place-items:center;width:88px;height:88px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.28);font-size:2.7rem}
+.chapter b{display:block;font-size:2.1rem;font-weight:600;margin:12px 0 10px}
+.chapter em{font-style:normal;background:rgba(36,16,70,.28);padding:5px 16px;border-radius:20px}
+/* section */
+#section[data-sec="teachers"]{--a:#ff9a3c;--b:#ff4f8b}
+#section[data-sec="students"]{--a:#14b8a6;--b:#3b82f6}
+#section h2{color:var(--b);background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#add{background:linear-gradient(135deg,var(--a,#ff4f8b),var(--b,#8b5cf6));font-size:1.05rem}
+.layout{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.content{flex:1;min-width:0}
+.palette{flex:0 0 56px;position:sticky;top:8px;display:flex;flex-direction:column;gap:7px;max-height:calc(100vh - 32px);overflow-y:auto;padding:6px 4px 10px;scrollbar-width:none}
+.palette::-webkit-scrollbar{display:none}
+.palette button{flex:0 0 auto;width:100%;position:relative;padding:8px 0;border-radius:14px;font-family:var(--font-head);font-size:1.15rem;font-weight:600;background:hsl(var(--h,270) 80% 94%);color:hsl(var(--h,270) 30% 42%);box-shadow:none}
+.palette button.has{background:hsl(var(--h,270) 90% 66%);color:var(--ink);box-shadow:0 3px 0 hsl(var(--h,270) 60% 38%)}
+.palette button.on{outline:3px solid var(--ink);outline-offset:2px;transform:scale(1.06)}
+.palette small{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:#fff;font-family:var(--font-body);font-size:.65rem;font-weight:700;display:grid;place-items:center}
+/* name boxes (polaroids) */
+.grid{display:grid;gap:34px 22px;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));margin-top:16px}
+.card{--t:var(--pink);position:relative;background:#fff;padding:12px 12px 14px;border-radius:6px;border-bottom:7px solid var(--t);box-shadow:0 8px 20px rgba(36,16,70,.22);transform:rotate(-1.4deg);cursor:pointer;transition:transform .15s}
+.card:nth-child(even){transform:rotate(1.2deg)}
+.card:nth-child(6n+2){--t:var(--sun)}
+.card:nth-child(6n+3){--t:var(--teal)}
+.card:nth-child(6n+4){--t:var(--violet)}
+.card:nth-child(6n+5){--t:var(--coral)}
+.card:nth-child(6n+6){--t:var(--blue)}
+.card:hover{transform:rotate(0) scale(1.03)}
+.card::before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:26px;margin-left:-42px;background:var(--t);opacity:.8;transform:rotate(-3deg)}
+.cwrap{position:relative}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px}
+.card .count{position:absolute;right:8px;top:8px;background:rgba(36,16,70,.78);color:#fff;border-radius:12px;padding:2px 9px;font-size:.75rem;font-weight:800}
+.cname{font-family:var(--font-hand);font-size:1.9rem;font-weight:700;line-height:1.1;margin:8px 0 6px;overflow-wrap:anywhere}
+.chip{display:inline-block;color:#fff;background:var(--violet);font-weight:800;font-size:.8rem;border-radius:20px;padding:4px 12px;max-width:100%;overflow-wrap:anywhere}
+.chip[data-cls="EVS"]{background:#0f9d8e}
+.chip[data-cls="Other"]{background:#e8602a}
+.chip[data-cls="Teacher"]{background:var(--pink)}
+/* login */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.role{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 8px;border-radius:24px;color:#fff;font-family:var(--font-head);font-weight:500;box-shadow:0 8px 0 rgba(36,16,70,.2);opacity:.7;transition:transform .15s,opacity .15s}
+.role.admin{background:linear-gradient(145deg,#ff9a3c,#ff4f8b)}
+.role.guest{background:linear-gradient(145deg,#14b8a6,#3b82f6)}
+.role[aria-pressed="true"]{opacity:1;transform:translateY(-4px);outline:4px solid var(--ink);outline-offset:3px}
+.role .icon{font-size:2.4rem}
+.role b{font-size:1.5rem;font-weight:600}
+.role small{font-family:var(--font-body);font-size:.8rem}
+#loginForm{max-width:380px;margin:14px auto 0}
+#loginForm label{display:block;font-weight:700;margin-bottom:6px}
+.pwrow{display:flex;gap:8px}
+#pw{flex:1;min-width:0;font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+#showPw{padding:8px 14px;font-size:.85rem}
+#loginErr{color:#c0254f;font-weight:700;min-height:1.4em;margin-top:10px;text-align:center}
+/* form, messages */
+dialog{margin:auto;border:0;border-top:10px solid var(--pink);border-radius:24px;padding:24px;width:min(420px,92vw);background:var(--paper);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(36,16,70,.72)}
+dialog h3{font-family:var(--font-head);font-size:1.6rem;font-weight:600;color:var(--night-2);margin-bottom:10px}
+dialog label{display:block;margin:12px 0 4px;font-weight:700;font-size:.9rem}
+dialog input,dialog select,dialog textarea{width:100%;color:var(--ink);font:inherit;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+dialog .bar{margin-top:20px}
+#fSubject{margin-top:8px}
+#formErr{color:#c0254f;font-weight:700;font-size:.9rem;margin-top:10px;min-height:1.2em}
+.warn{background:#ffe9a8;padding:10px;border-radius:12px;text-align:center;margin-bottom:12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--night);color:#fff;padding:10px 18px;border-radius:20px;z-index:30;max-width:90vw;text-align:center}
+#zoom{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:20px;border:0;border-radius:0;background:rgba(20,8,40,.92);box-shadow:none;cursor:zoom-out}
+#zoom[open]{display:flex;align-items:center;justify-content:center}
+#zoom::backdrop{background:transparent}
+#zoom img{max-width:100%;max-height:100%;border-radius:8px}
+#slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.slot{position:relative;aspect-ratio:1}
+.slotbtn{width:100%;height:100%;padding:0;border-radius:12px;background:var(--line);color:var(--violet);font-size:1.5rem;border:2px dashed var(--violet);box-shadow:none;overflow:hidden;display:grid;place-items:center}
+.slotbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.slotx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;border-radius:50%;background:var(--ink);color:#fff;font-size:.85rem;line-height:1;box-shadow:none}
+#detail{width:min(520px,94vw);padding:16px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:#f1e9ff;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;min-width:0;height:min(50vh,340px);object-fit:contain;scroll-snap-align:center;cursor:zoom-in}
+.galbar{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 4px;font-weight:800}
+.galbar button{padding:2px 16px;font-size:1.4rem;line-height:1.3}
+#dName{font-family:var(--font-hand);font-size:2.3rem;font-weight:700;color:var(--ink);line-height:1.1;margin:8px 0 6px;overflow-wrap:anywhere}
+.lab{font-weight:800;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:14px 0 4px}
+.thought{font-family:var(--font-hand);font-size:1.5rem;line-height:28px;white-space:pre-wrap;overflow-wrap:anywhere;background:repeating-linear-gradient(transparent 0 27px,#cfe0ff 27px 28px)}
+@media(max-width:520px){.page{padding:66px 10px 40px 34px}.page::before{width:20px;background:radial-gradient(circle at 10px 16px,var(--paper) 0 4.5px,transparent 5px) 0 0/20px 38px repeat-y,rgba(36,16,70,.62)}.sheet{padding:20px 12px}.frame{padding:60px 30px 54px}}
+/* profile sticker */
+.me{position:absolute;right:24px;top:8px;z-index:4;width:60px;height:60px;padding:0;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--violet));border:4px solid #fff;box-shadow:0 4px 10px rgba(36,16,70,.5),0 0 0 2px rgba(36,16,70,.25);transform:rotate(6deg);overflow:hidden;display:grid;place-items:center;transition:transform .15s}
+.me:hover{transform:rotate(0) scale(1.08)}
+.me::after{content:"";position:absolute;left:6px;top:4px;width:22px;height:11px;border-radius:50%;background:rgba(255,255,255,.35);transform:rotate(-30deg);pointer-events:none}
+.me img,.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.me span{font-family:var(--font-head);font-size:1.6rem;font-weight:600;color:#fff}
+.avatar{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 16px rgba(36,16,70,.35);overflow:hidden;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center}
+.avatar span{font-family:var(--font-head);font-size:3rem;font-weight:600;color:#fff}
+#meDlg,#meForm{width:min(420px,94vw)}
+#meName{font-family:var(--font-hand);font-size:2.4rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.1;margin:0 0 8px;overflow-wrap:anywhere}
+.center{text-align:center}
+.meRow p:last-child{overflow-wrap:anywhere}
+#suErr,#mfErr{color:#c0254f;font-weight:700;font-size:.9rem;margin-top:10px;min-height:1.2em}
+@media(max-width:520px){.me{right:16px;width:54px;height:54px}}
+#setupDlg{width:min(440px,94vw)}
+.hint2{color:var(--ink-soft);font-size:.9rem;margin-bottom:6px}
+.adminbar .hint{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="s-leaf1" viewBox="-24 -32 48 64"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-28 C20,-20 22,12 0,28 C-22,12 -20,-20 0,-28 Z"/><path d="M0,-28 L0,30 M0,-10 L9,-18 M0,2 L11,-8 M0,14 L9,6 M0,-10 L-9,-18 M0,2 L-11,-8 M0,14 L-9,6"/></g></symbol>
+<symbol id="s-maple" viewBox="-30 -32 60 74"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-28 L6,-14 L18,-18 L13,-4 L26,0 L12,8 L16,22 L2,16 L0,30 L-2,16 L-16,22 L-12,8 L-26,0 L-13,-4 L-18,-18 L-6,-14 Z"/><path d="M0,30 L0,40 M0,-24 L0,26"/></g></symbol>
+<symbol id="s-fern" viewBox="-20 -34 40 68"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0,32 L0,-30"/><path d="M0,-22 q8,-6 14,-4 M0,-22 q-8,-6 -14,-4 M0,-12 q9,-6 16,-3 M0,-12 q-9,-6 -16,-3 M0,-2 q9,-6 17,-2 M0,-2 q-9,-6 -17,-2 M0,8 q9,-6 16,-2 M0,8 q-9,-6 -16,-2 M0,18 q8,-5 13,-2 M0,18 q-8,-5 -13,-2"/></g></symbol>
+<symbol id="s-square" viewBox="-20 -20 40 40"><rect x="-14" y="-14" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="-6" y="-6" width="12" height="12" fill="currentColor" fill-opacity=".35"/></symbol>
+<symbol id="s-balloon" viewBox="-20 -26 40 90"><ellipse cx="0" cy="0" rx="17" ry="22" fill="currentColor"/><ellipse cx="-6" cy="-9" rx="4" ry="7" fill="#fff" fill-opacity=".4" transform="rotate(20 -6 -9)"/><path d="M-3,22 L3,22 L0,27 Z" fill="currentColor"/><path d="M0,27 C-8,36 8,46 0,56 C-6,62 4,64 0,64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</defs></svg>
+<section id="cover" class="page cover" hidden>
+  <button type="button" class="me" aria-label="About Anuj"></button>
+  <div class="decor" data-decor="page" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="decor" data-decor="stage" aria-hidden="true"></div>
+    <div class="frame">
+      <p class="welcome">Welcome to</p>
+      <h1>Anuj Sharma's Diary</h1>
+      <p class="sub">( A Chapter of Life )</p>
+      <p class="batch">COLLEGE TIME<br>BATCH 2025-26</p>
+      <div><button id="open">Open Diary 📖</button></div>
+    </div>
+  </div>
+  <button class="light" id="coverOut">Log out</button>
+</section>
+
+<section id="login" class="page">
+  <div class="decor" data-decor="page" aria-hidden="true"></div>
+  <div class="sheet">
+    <h2>Who is opening the diary?</h2>
+    <p class="hint">Choose Admin or Guest, then type the password.</p>
+    <div class="roles">
+      <button type="button" class="role admin" data-role="admin" aria-pressed="false"><span class="icon">🔑</span><b>Admin</b><small>Add and edit</small></button>
+      <button type="button" class="role guest" data-role="guest" aria-pressed="false"><span class="icon">👀</span><b>Guest</b><small>View only</small></button>
+    </div>
+    <div class="pwhint" id="guestHint" hidden>
+      <span>Guest password:</span> <b id="guestPw"></b> <button type="button" class="light" id="fillGuest">Fill it in</button>
+    </div>
+    <form id="loginForm" autocomplete="off">
+      <label for="pw">Password</label>
+      <div class="pwrow">
+        <input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter password">
+        <button type="button" class="light" id="showPw">Show</button>
+      </div>
+      <p id="loginErr" role="alert"></p>
+      <div class="bar"><button type="submit" id="loginGo">Enter</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="home" class="page" hidden>
+  <button type="button" class="me" aria-label="About Anuj"></button>
+  <div class="decor" data-decor="page" aria-hidden="true"></div>
+  <div class="sheet">
+  <div id="warn" class="warn" hidden></div>
+  <h2>My College Chapters</h2>
+  <p class="hint" id="who"></p>
+  <div class="chapters" id="chapters"></div>
+  <div class="bar">
+    <button class="light" id="logout">Log out</button>
+  </div>
+  <div class="adminbar admin-only">
+    <p class="hint" id="repoStatus"></p>
+    <div class="bar">
+      <button class="light" id="setupBtn">⚙ Admin setup</button>
+      <button class="light" id="importBtn">⬆ Import old backup</button>
+    </div>
+  </div>
+  <input type="file" id="importFile" accept=".json" hidden>
+  
+  </div>
+</section>
+
+<section id="section" class="page" hidden>
+  <button type="button" class="me" aria-label="About Anuj"></button>
+  <div class="decor" data-decor="page" aria-hidden="true"></div>
+  <div class="sheet">
+  <button class="light" id="back">← Boxes</button>
+  <h2 id="title"></h2>
+  <p class="hint">Tap a letter, then tap a name box to see photos and thoughts.</p>
+  <div class="layout">
+    <div class="palette" id="palette"></div>
+    <div class="content">
+      <div class="bar"><button id="add" class="admin-only">＋ Add person</button></div>
+      <p class="hint" id="empty"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<dialog id="detail">
+  <div class="gal" id="gal"></div>
+  <div class="galbar" id="galbar">
+    <button type="button" class="light" id="gPrev" aria-label="Previous photo">‹</button>
+    <span id="gCount"></span>
+    <button type="button" class="light" id="gNext" aria-label="Next photo">›</button>
+  </div>
+  <h3 id="dName"></h3>
+  <span class="chip" id="dChip" hidden></span>
+  <div id="dNoteWrap">
+    <p class="lab">My thought</p>
+    <p class="thought" id="dNote"></p>
+  </div>
+  <div class="bar">
+    <button type="button" class="light admin-only" id="dEdit">✎ Edit</button>
+    <button type="button" class="light admin-only" id="dDel">Remove</button>
+    <button type="button" id="dClose">Close</button>
+  </div>
+</dialog>
+
+<dialog id="form">
+  <h3 id="formTitle">Add person</h3>
+  <label for="fName">Name</label>
+  <input id="fName" maxlength="60" placeholder="Name">
+  <div id="clsRow">
+    <label for="fCls">Class</label>
+    <select id="fCls"><option>CS</option><option>EVS</option><option>Other</option></select>
+  </div>
+  <div id="subRow">
+    <label for="fSubject" id="subLabel">Subject</label>
+    <input id="fSubject" maxlength="40" placeholder="Write the subject, e.g. Maths">
+  </div>
+  <label for="fNote">My thought about this person</label>
+  <textarea id="fNote" rows="3" placeholder="Dear diary..."></textarea>
+  <label>Photos (up to 5)</label>
+  <div id="slots"></div>
+  <input type="file" id="slotFile" accept="image/*" multiple hidden>
+  <p id="formErr"></p>
+  <div class="bar">
+    <button type="button" class="light" id="fCancel">Cancel</button>
+    <button type="button" id="fSave">Save</button>
+  </div>
+</dialog>
+
+<dialog id="meDlg">
+  <div class="avatar" id="meAv"></div>
+  <h3 id="meName"></h3>
+  <div class="center"><span class="chip" id="meBatch" hidden></span></div>
+  <div id="meRows"></div>
+  <div class="bar">
+    <button type="button" class="light admin-only" id="meEdit">✎ Edit my details</button>
+    <button type="button" id="meClose">Close</button>
+  </div>
+</dialog>
+
+<dialog id="meForm">
+  <h3>My details</h3>
+  <div class="avatar" id="mfAv"></div>
+  <div class="bar">
+    <button type="button" class="light" id="mfPick">Change photo</button>
+    <button type="button" class="light" id="mfClear">Remove photo</button>
+  </div>
+  <input type="file" id="mfFile" accept="image/*" hidden>
+  <label for="mfName">Name</label>
+  <input id="mfName" maxlength="60">
+  <label for="mfCourse">College / course</label>
+  <input id="mfCourse" maxlength="80">
+  <label for="mfBatch">Batch</label>
+  <input id="mfBatch" maxlength="20">
+  <label for="mfHobbies">Hobbies</label>
+  <input id="mfHobbies" maxlength="80">
+  <label for="mfAbout">About me</label>
+  <textarea id="mfAbout" rows="3"></textarea>
+  <p id="mfErr"></p>
+  <div class="bar">
+    <button type="button" class="light" id="mfCancel">Cancel</button>
+    <button type="button" id="mfSave">Save</button>
+  </div>
+</dialog>
+
+<dialog id="setupDlg">
+  <h3>Admin setup</h3>
+  <p class="hint2">Connect once on this browser. After a successful connection, the token is saved automatically. The token box stays blank for security; leave it blank to keep using the saved token. Use “Remove token” only if you want to delete it.</p>
+  <label for="suRepo">Repository (yourname/anuj-diary)</label>
+  <input id="suRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="yourname/anuj-diary">
+  <label for="suBranch">Branch</label>
+  <input id="suBranch" autocapitalize="off" autocorrect="off" spellcheck="false" value="main">
+  <label for="suToken">GitHub token</label>
+  <input id="suToken" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_...">
+  <p id="suErr"></p>
+  <div class="bar">
+    <button type="button" class="light" id="suForget">Remove token</button>
+    <button type="button" class="light" id="suCancel">Cancel</button>
+    <button type="button" id="suSave">Connect</button>
+  </div>
+</dialog>
+
+<dialog id="zoom"><img alt="Full size photo"></dialog>
+<div id="toast" hidden></div>
+
+<script>
+const SECTIONS = [
+  {id:'teachers', icon:'👩‍🏫', title:'Teachers with Anuj', short:'Teachers'},
+  {id:'students', icon:'🎓', title:'Friends with Anuj', short:'Friends'}
+];
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const PASS = {admin:'omlatadevi@123', guest:'batch2025'};
+const MAX_PHOTOS = 5;
+const $ = id => document.getElementById(id);
+if(!Element.prototype.replaceChildren){
+  Element.prototype.replaceChildren = function(){ this.textContent = ''; this.append.apply(this, arguments); };
+}
+function openDlg(d){ if(d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+function closeDlg(d){ if(d.close) d.close(); else d.removeAttribute('open'); }
+function isOpen(d){ return d.hasAttribute('open'); }
+
+let current = null, letter = 'ALL', userRole = null, pickedRole = null;
+let editing = null, formImgs = [], slotIdx = 0, busy = 0, detailM = null, mfImg = null;
+let toastTimer, armTimer;
+
+/* ---------- diary data: kept on GitHub as data/diary.json and photos/*.jpg ---------- */
+function defaultProfile(){ return {name:'Anuj Sharma', course:'', batch:'2025-26', hobbies:'', about:'', img:''}; }
+const str = (v, n) => (typeof v === 'string' ? v : '').slice(0, n || 2000);
+const idOk = v => typeof v === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(v);
+function cleanPerson(p){
+  if(!p || typeof p !== 'object' || !idOk(p.id)) return null;
+  if(p.section !== 'teachers' && p.section !== 'students') return null;
+  const imgs = (Array.isArray(p.imgs) ? p.imgs : []).filter(idOk).slice(0, MAX_PHOTOS);
+  const o = {id: p.id, section: p.section, name: str(p.name, 60), note: str(p.note, 4000), subject: str(p.subject, 40), imgs, added: Number(p.added) || 0};
+  if(p.section === 'students') o.cls = ['CS','EVS','Other'].indexOf(p.cls) >= 0 ? p.cls : 'Other';
+  return o;
+}
+function normalizeState(raw){
+  raw = raw && typeof raw === 'object' ? raw : {};
+  const pr = raw.profile && typeof raw.profile === 'object' ? raw.profile : {}, d = defaultProfile();
+  return {
+    v: 1,
+    profile: {name: str(pr.name, 60) || d.name, course: str(pr.course, 80), batch: pr.batch === undefined ? d.batch : str(pr.batch, 20),
+      hobbies: str(pr.hobbies, 80), about: str(pr.about, 4000), img: idOk(pr.img) ? pr.img : ''},
+    people: (Array.isArray(raw.people) ? raw.people : []).map(cleanPerson).filter(Boolean)
+  };
+}
+let STATE = normalizeState({});
+let memories = STATE.people, profile = STATE.profile;
+const clone = o => JSON.parse(JSON.stringify(o));
+function setState(s){ STATE = normalizeState(s); memories = STATE.people; profile = STATE.profile; renderMe(); rerender(); }
+
+/* ---------- which GitHub repository ---------- */
+function loadRepoCfg(){
+  let owner = '', repo = '', branch = 'main';
+  const h = location.hostname;
+  if(/\.github\.io$/i.test(h)){
+    owner = h.split('.')[0];
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    repo = seg && !/\.html?$/i.test(seg) ? seg : owner + '.github.io';
+  }
+  try{
+    const s = JSON.parse(localStorage.getItem('diaryRepo') || 'null');
+    if(s && s.owner && s.repo){ owner = s.owner; repo = s.repo; branch = s.branch || 'main'; }
+  }catch(e){}
+  return {owner, repo, branch};
+}
+let CFG = loadRepoCfg();
+function tokenGet(){ try{ return localStorage.getItem('diaryToken') || ''; }catch(e){ return ''; } }
+function tokenSet(t){ try{ localStorage.setItem('diaryToken', t); }catch(e){} }
+function tokenClear(){ try{ localStorage.removeItem('diaryToken'); }catch(e){} }
+const rawBase = () => CFG.owner && CFG.repo ? 'https://raw.githubusercontent.com/' + CFG.owner + '/' + CFG.repo + '/' + CFG.branch : '';
+function imgSrc(ref){ return !ref ? '' : (ref.indexOf('data:') === 0 ? ref : rawBase() + '/photos/' + ref + '.jpg'); }
+function rid(){ return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+const newPhotoId = () => 'p_' + rid();
+const newPersonId = () => 'u_' + rid();
+function fail(msg){ const e = new Error(msg); e.friendly = true; return e; }
+function requireToken(){ if(!tokenGet() || !CFG.owner || !CFG.repo) throw fail('Admin setup is needed first. Tap "Admin setup" on the home page.'); }
+
+/* ---------- GitHub calls ---------- */
+const apiBase = () => 'https://api.github.com/repos/' + CFG.owner + '/' + CFG.repo;
+const authHeaders = extra => Object.assign({Authorization: 'Bearer ' + tokenGet(), Accept: 'application/vnd.github+json'}, extra || {});
+async function apiError(r){
+  let m = ''; try{ m = (await r.json()).message || ''; }catch(e){}
+  const e = new Error(m || ('HTTP ' + r.status)); e.status = r.status; return e;
+}
+async function ghGet(path){
+  const r = await fetch(apiBase() + path, {headers: authHeaders(), cache: 'no-store'});
+  if(r.status === 404) return null;
+  if(!r.ok) throw await apiError(r);
+  return r.json();
+}
+async function ghPut(path, b64, sha, message){
+  const body = {message, content: b64, branch: CFG.branch}; if(sha) body.sha = sha;
+  const r = await fetch(apiBase() + '/contents/' + path, {method: 'PUT', headers: authHeaders({'Content-Type': 'application/json'}), body: JSON.stringify(body)});
+  if(!r.ok) throw await apiError(r);
+  return r.json();
+}
+async function ghDelete(path, sha, message){
+  const r = await fetch(apiBase() + '/contents/' + path, {method: 'DELETE', headers: authHeaders({'Content-Type': 'application/json'}), body: JSON.stringify({message, sha, branch: CFG.branch})});
+  if(!r.ok) throw await apiError(r);
+}
+function toBase64(text){
+  const bytes = new TextEncoder().encode(text); let s = '';
+  for(let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function fromBase64(b64){
+  const bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+async function fetchAuthedState(){
+  const f = await ghGet('/contents/data/diary.json?ref=' + encodeURIComponent(CFG.branch));
+  if(!f || !f.content) return {state: normalizeState({}), sha: null};
+  return {state: normalizeState(JSON.parse(fromBase64(f.content))), sha: f.sha};
+}
+// Always changes the newest copy on GitHub, so two devices never overwrite each other.
+async function saveState(mutate){
+  requireToken();
+  for(let i = 0; i < 3; i++){
+    const cur = await fetchAuthedState();
+    const next = clone(cur.state); mutate(next);
+    try{
+      await ghPut('data/diary.json', toBase64(JSON.stringify(next)), cur.sha, 'Update diary');
+      setState(next); return;
+    }catch(e){ if((e.status === 409 || e.status === 422) && i < 2) continue; throw e; }
+  }
+}
+async function uploadPhoto(dataUrl, message){
+  const id = newPhotoId();
+  await ghPut('photos/' + id + '.jpg', dataUrl.split(',')[1], null, message || 'Add photo');
+  return id;
+}
+async function deletePhotos(ids){
+  for(const id of ids){
+    try{
+      const path = 'photos/' + id + '.jpg';
+      const f = await ghGet('/contents/' + path + '?ref=' + encodeURIComponent(CFG.branch));
+      if(f && f.sha) await ghDelete(path, f.sha, 'Remove photo');
+    }catch(e){}
+  }
+}
+function describeError(e){
+  if(e && e.friendly) return e.message;
+  const s = e && e.status;
+  if(s === 401) return 'GitHub did not accept the token. Open Admin setup and paste a new token.';
+  if(s === 403) return 'GitHub refused this. Check that the token has "Contents: Read and write" for this repository.';
+  if(s === 404) return 'Repository not found. Check the name in Admin setup and that the token can use it.';
+  if(s === 409 || s === 422) return 'The diary changed somewhere else. Please try again.';
+  if(e instanceof TypeError) return 'No internet connection. Please try again.';
+  return 'Could not save. ' + ((e && e.message) || '');
+}
+// Guests (and everyone before admin sign-in) read the public copy.
+async function loadPublic(){
+  const base = rawBase();
+  if(!base){ showWarn('This diary is not connected to a website yet.'); return; }
+  try{
+    const r = await fetch(base + '/data/diary.json?t=' + Math.floor(Date.now() / 30000), {cache: 'no-store'});
+    if(r.status === 404){ setState({}); hideWarn(); return; }
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    setState(await r.json()); hideWarn();
+  }catch(e){ showWarn('The diary could not be loaded. Check your internet and reload the page.'); }
+}
+async function refreshAuthed(){
+  if(!tokenGet() || !CFG.owner || !CFG.repo) return;
+  try{ const cur = await fetchAuthedState(); setState(cur.state); hideWarn(); }
+  catch(e){ toast(describeError(e)); }
+}
+function showWarn(t){ $('warn').textContent = t; $('warn').hidden = false; }
+function hideWarn(){ $('warn').hidden = true; }
+
+function toast(t){ const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => e.hidden = true, 5000); }
+function isAdmin(){ return userRole === 'admin'; }
+function letterOf(m){
+  const c = (m.name || '').trim().charAt(0).toUpperCase();
+  return LETTERS.indexOf(c) >= 0 ? c : '#';
+}
+function chipFor(m){
+  if(m.section === 'students'){
+    const c = m.cls || 'Other';
+    return c === 'Other' ? {t: m.subject || 'Other', c} : {t: c, c};
+  }
+  return m.subject ? {t: m.subject, c: 'Teacher'} : null;
+}
+function makeChip(m, el){
+  const c = chipFor(m);
+  el.hidden = !c;
+  if(c){ el.textContent = c.t; el.dataset.cls = c.c; }
+}
+function show(id){
+  ['cover','login','home','section'].forEach(p => $(p).hidden = p !== id);
+  scrollTo(0,0);
+}
+function updateRepoStatus(){
+  const el = $('repoStatus');
+  if(!CFG.owner || !CFG.repo) el.textContent = 'Not connected to a website yet. Tap Admin setup.';
+  else if(!tokenGet()) el.textContent = 'Viewing only. Tap Admin setup to turn on saving.';
+  else el.textContent = 'Connected to ' + CFG.owner + '/' + CFG.repo + '. Your changes are saved to your website.';
+}
+function applyRole(){
+  document.querySelectorAll('.admin-only').forEach(e => e.hidden = !isAdmin());
+  $('who').textContent = isAdmin() ? 'Admin mode: you can add and edit.' : 'Guest mode: view only. Choose a box.';
+  updateRepoStatus();
+}
+
+/* ---------- login ---------- */
+function resetLogin(){
+  pickedRole = null; $('guestHint').hidden = true; $('pw').value = ''; $('pw').type = 'password'; $('showPw').textContent = 'Show'; $('loginErr').textContent = '';
+  document.querySelectorAll('.role').forEach(b => b.setAttribute('aria-pressed', 'false'));
+}
+$('open').onclick = () => home();
+$('guestPw').textContent = PASS.guest;
+$('fillGuest').onclick = () => { $('pw').value = PASS.guest; $('pw').focus(); };
+document.querySelectorAll('.role').forEach(b => b.onclick = () => {
+  pickedRole = b.dataset.role;
+  $('guestHint').hidden = pickedRole !== 'guest';
+  document.querySelectorAll('.role').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('loginErr').textContent = '';
+  $('pw').focus();
+});
+$('showPw').onclick = () => {
+  const hide = $('pw').type === 'password';
+  $('pw').type = hide ? 'text' : 'password';
+  $('showPw').textContent = hide ? 'Hide' : 'Show';
+};
+$('loginForm').onsubmit = e => {
+  e.preventDefault();
+  if(!pickedRole){ $('loginErr').textContent = 'Choose Admin or Guest first.'; return; }
+  if($('pw').value.trim() === PASS[pickedRole]){
+    userRole = pickedRole; resetLogin(); applyRole(); show('cover');
+    if(isAdmin()) refreshAuthed();
+  }else{
+    $('loginErr').textContent = 'Wrong password. Please try again.';
+    $('pw').value = ''; $('pw').focus();
+  }
+};
+function doLogout(){
+  userRole = null;
+  ['detail','form','zoom','meDlg','meForm','setupDlg'].forEach(id => { if(isOpen($(id))) closeDlg($(id)); });
+  applyRole(); resetLogin(); show('login');
+}
+$('logout').onclick = doLogout;
+$('coverOut').onclick = doLogout;
+
+/* ---------- home, palette, name boxes ---------- */
+function drawHome(){
+  $('chapters').replaceChildren(...SECTIONS.map(s => {
+    const b = document.createElement('button');
+    b.className = 'chapter ' + s.id;
+    const n = memories.filter(m => m.section === s.id).length;
+    b.innerHTML = `<span class="icon">${s.icon}</span><b>${s.short}</b><em>${n} ${n===1?'person':'people'}</em>`;
+    b.onclick = () => { current = s; letter = 'ALL'; render(); show('section'); };
+    return b;
+  }));
+}
+function home(){ drawHome(); applyRole(); show('home'); }
+function rerender(){
+  if(!$('home').hidden) drawHome();
+  if(!$('section').hidden && current) render();
+}
+$('back').onclick = home;
+function inSection(){ return memories.filter(m => m.section === current.id); }
+function drawPalette(){
+  const list = inSection(), counts = {};
+  list.forEach(m => { const l = letterOf(m); counts[l] = (counts[l] || 0) + 1; });
+  const keys = ['ALL', ...LETTERS, ...(counts['#'] ? ['#'] : [])];
+  $('palette').replaceChildren(...keys.map(k => {
+    const b = document.createElement('button');
+    const n = k === 'ALL' ? list.length : (counts[k] || 0);
+    b.className = (n ? 'has ' : '') + (k === letter ? 'on' : '');
+    b.style.setProperty('--h', k === 'ALL' ? 275 : k === '#' ? 215 : Math.round(LETTERS.indexOf(k) * 13.8));
+    b.textContent = k === 'ALL' ? 'All' : k;
+    if(n){ const s = document.createElement('small'); s.textContent = n; b.append(s); }
+    b.onclick = () => { letter = k; render(); };
+    return b;
+  }));
+  const p = $('palette'), on = p.querySelector('.on');
+  if(on) p.scrollTo({top: on.offsetTop - (p.clientHeight - on.offsetHeight) / 2});
+}
+function render(){
+  $('title').textContent = current.title;
+  $('section').dataset.sec = current.id;
+  drawPalette();
+  const all = inSection();
+  const list = all.filter(m => letter === 'ALL' || letterOf(m) === letter)
+    .sort((a,b) => (a.name || '').localeCompare(b.name || '') || a.added - b.added);
+  $('empty').hidden = list.length > 0;
+  $('empty').textContent = all.length === 0
+    ? (isAdmin() ? 'No one here yet. Tap "Add person" to start.' : 'No one here yet.')
+    : 'No one under ' + letter + ' yet.';
+  $('grid').replaceChildren(...list.map(m => {
+    const card = document.createElement('div');
+    card.className = 'card'; card.tabIndex = 0; card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Open ' + (m.name || 'photo'));
+    const wrap = document.createElement('div'); wrap.className = 'cwrap';
+    const img = document.createElement('img'); img.src = imgSrc(m.imgs[0]); img.alt = ''; img.loading = 'lazy';
+    wrap.append(img);
+    if(m.imgs.length > 1){ const c = document.createElement('span'); c.className = 'count'; c.textContent = '📷 ' + m.imgs.length; wrap.append(c); }
+    const name = document.createElement('div'); name.className = 'cname'; name.textContent = m.name || 'No name';
+    const chip = document.createElement('span'); chip.className = 'chip'; makeChip(m, chip);
+    card.append(wrap, name, chip);
+    card.onclick = () => openDetail(m);
+    card.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDetail(m); } };
+    return card;
+  }));
+}
+
+/* ---------- detail view (guest and admin) ---------- */
+function zoom(src){ $('zoom').firstElementChild.src = src; openDlg($('zoom')); }
+$('zoom').onclick = () => closeDlg($('zoom'));
+function updateCount(){
+  const g = $('gal'), n = g.children.length;
+  const i = Math.min(Math.max(n - 1, 0), Math.round(g.scrollLeft / Math.max(1, g.clientWidth)));
+  $('gCount').textContent = n ? (i + 1) + ' / ' + n : '';
+}
+function openDetail(m){
+  detailM = m;
+  $('gal').replaceChildren(...m.imgs.map(ref => {
+    const src = imgSrc(ref), i = document.createElement('img'); i.src = src; i.alt = m.name || 'Photo';
+    i.onclick = () => zoom(src); return i;
+  }));
+  $('galbar').hidden = m.imgs.length < 2;
+  $('dName').textContent = m.name || 'No name';
+  makeChip(m, $('dChip'));
+  $('dNoteWrap').hidden = !m.note.trim();
+  $('dNote').textContent = m.note;
+  clearTimeout(armTimer); $('dDel').dataset.arm = ''; $('dDel').textContent = 'Remove'; $('dDel').disabled = false;
+  applyRole();
+  openDlg($('detail'));
+  $('gal').scrollLeft = 0; updateCount();
+}
+$('gal').onscroll = updateCount;
+$('gPrev').onclick = () => $('gal').scrollBy({left: -$('gal').clientWidth, behavior: 'smooth'});
+$('gNext').onclick = () => $('gal').scrollBy({left: $('gal').clientWidth, behavior: 'smooth'});
+$('detail').onkeydown = e => {
+  if(e.key === 'ArrowLeft') $('gPrev').click();
+  else if(e.key === 'ArrowRight') $('gNext').click();
+};
+$('dClose').onclick = () => closeDlg($('detail'));
+$('dEdit').onclick = () => { if(!isAdmin()) return; closeDlg($('detail')); openForm(detailM); };
+$('dDel').onclick = async () => {
+  if(!isAdmin()) return;
+  const b = $('dDel');
+  if(b.dataset.arm !== '1'){
+    b.dataset.arm = '1'; b.textContent = 'Tap again to remove';
+    clearTimeout(armTimer); armTimer = setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Remove'; }, 3000);
+    return;
+  }
+  clearTimeout(armTimer); b.dataset.arm = ''; b.textContent = 'Removing...'; b.disabled = true;
+  const person = detailM;
+  try{
+    await saveState(n => { n.people = n.people.filter(x => x.id !== person.id); });
+    closeDlg($('detail')); render();
+    deletePhotos(person.imgs);
+  }catch(err){ toast(describeError(err)); }
+  finally{ b.disabled = false; b.textContent = 'Remove'; }
+};
+
+/* ---------- add / edit form (admin only) ---------- */
+// Shrinks large phone photos so the diary stays fast
+function shrink(file, max){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, (max || 1200) / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.src = url;
+  });
+}
+const slotSrc = e => e.data || imgSrc(e.ref);
+function syncSubject(){
+  const students = current.id === 'students';
+  $('subRow').hidden = students && $('fCls').value !== 'Other';
+  $('subLabel').textContent = students ? 'Subject' : 'Subject they teach (optional)';
+}
+function renderSlots(){
+  $('slots').replaceChildren(...formImgs.map((e, i) => {
+    const w = document.createElement('div'); w.className = 'slot';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'slotbtn';
+    b.setAttribute('aria-label', (e ? 'Change photo ' : 'Add photo ') + (i + 1));
+    if(e){ const im = document.createElement('img'); im.src = slotSrc(e); im.alt = ''; b.append(im); } else b.textContent = '＋';
+    b.onclick = () => { slotIdx = i; $('slotFile').click(); };
+    w.append(b);
+    if(e){
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'slotx'; x.textContent = '×';
+      x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+      x.onclick = () => { formImgs[i] = null; renderSlots(); };
+      w.append(x);
+    }
+    return w;
+  }));
+}
+function openForm(m){
+  if(!isAdmin()) return;
+  editing = m || null;
+  const students = current.id === 'students';
+  $('formTitle').textContent = m ? 'Edit ' + (m.name || 'person') : 'Add to ' + current.short;
+  $('fName').value = m ? m.name : '';
+  $('fNote').value = m ? m.note : '';
+  $('clsRow').hidden = !students;
+  $('fCls').value = m ? (m.cls || 'Other') : 'CS';
+  $('fSubject').value = m ? m.subject : '';
+  syncSubject();
+  formImgs = [0,1,2,3,4].map(i => (m && m.imgs[i]) ? {ref: m.imgs[i]} : null);
+  $('formErr').textContent = ''; $('fSave').disabled = false;
+  renderSlots();
+  openDlg($('form'));
+  if(!m) $('fName').focus();
+}
+$('add').onclick = () => openForm(null);
+$('fCancel').onclick = () => closeDlg($('form'));
+$('fCls').onchange = () => { syncSubject(); if($('fCls').value === 'Other') $('fSubject').focus(); };
+$('slotFile').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if(!files.length) return;
+  const order = [slotIdx, ...[0,1,2,3,4].filter(i => i !== slotIdx && !formImgs[i])];
+  const use = files.slice(0, order.length);
+  busy++; $('fSave').disabled = true; $('formErr').textContent = 'Adding photos...';
+  let failed = 0;
+  for(let k = 0; k < use.length; k++){
+    try{ formImgs[order[k]] = {data: await shrink(use[k])}; }catch(err){ failed++; }
+  }
+  busy--; if(!busy) $('fSave').disabled = false;
+  renderSlots();
+  $('formErr').textContent = failed ? 'Some photos could not be opened. Please use JPG or PNG.'
+    : (files.length > use.length ? 'Only 5 photos fit. The rest were skipped.' : '');
+};
+$('fSave').onclick = async () => {
+  if(!isAdmin() || busy) return;
+  const sec = current.id, students = sec === 'students';
+  const name = $('fName').value.trim(), entries = formImgs.filter(Boolean);
+  const cls = students ? $('fCls').value : '';
+  const subject = (!students || cls === 'Other') ? $('fSubject').value.trim() : '';
+  const note = $('fNote').value;
+  if(!name){ $('formErr').textContent = 'Please type a name.'; return; }
+  if(!entries.length){ $('formErr').textContent = 'Please add at least one photo.'; return; }
+  if(students && cls === 'Other' && !subject){ $('formErr').textContent = 'Please write the subject.'; return; }
+  $('fSave').disabled = true;
+  try{
+    requireToken();
+    const refs = [], fresh = entries.filter(x => x.data).length; let k = 0;
+    for(const e of entries){
+      if(e.ref){ refs.push(e.ref); continue; }
+      $('formErr').textContent = 'Uploading photo ' + (++k) + ' of ' + fresh + '...';
+      refs.push(await uploadPhoto(e.data));
+    }
+    const id = editing ? editing.id : newPersonId();
+    const removed = editing ? editing.imgs.filter(x => refs.indexOf(x) < 0) : [];
+    $('formErr').textContent = 'Saving...';
+    await saveState(n => {
+      let p = n.people.find(x => x.id === id);
+      if(!p){ p = {id, section: sec, added: Date.now()}; n.people.push(p); }
+      Object.assign(p, {name, note, imgs: refs, subject});
+      if(students) p.cls = cls; else delete p.cls;
+    });
+    deletePhotos(removed);
+    closeDlg($('form'));
+    letter = letterOf({name}); render();
+  }catch(err){ $('formErr').textContent = describeError(err); }
+  finally{ $('fSave').disabled = false; }
+};
+
+/* ---------- mosaic cover + decorations ---------- */
+function rng(seed){
+  return function(){
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hex(h, s, l){
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
+  return '#' + [f(0), f(8), f(4)].map(v => ('0' + v.toString(16)).slice(-2)).join('');
+}
+function makeMosaic(){
+  const r = rng(2026), N = 10, C = 40, W = N * C;
+  const HS = [[335,85],[335,85],[335,85],[320,75],[320,75],[300,55],[275,50],[20,90],[20,90],[40,95],[175,55],[175,55],[160,50],[190,60]];
+  let p = '';
+  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){
+    const x0 = x * C, y0 = y * C, x1 = x0 + C, y1 = y0 + C;
+    const tris = r() < .5 ? [[x0,y0,x1,y0,x0,y1],[x1,y0,x1,y1,x0,y1]] : [[x0,y0,x1,y1,x0,y1],[x0,y0,x1,y0,x1,y1]];
+    for(const t of tris){
+      const hs = HS[Math.floor(r() * HS.length)], c = hex(hs[0], hs[1], 38 + Math.round(r() * 30));
+      p += '<polygon points="' + t[0] + ',' + t[1] + ' ' + t[2] + ',' + t[3] + ' ' + t[4] + ',' + t[5] + '" fill="' + c + '" stroke="' + c + '" stroke-width="1"/>';
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + W + '" viewBox="0 0 ' + W + ' ' + W + '">' + p + '</svg>';
+}
+const PATTERN = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">'
+ + '<g transform="translate(46 52) rotate(-28)" stroke="#ff4f8b" opacity=".38"><path d="M0,-28 C20,-20 22,12 0,28 C-22,12 -20,-20 0,-28 Z"/><path d="M0,-28 L0,30 M0,-10 L9,-18 M0,2 L11,-8 M0,-10 L-9,-18 M0,2 L-11,-8"/></g>'
+ + '<g transform="translate(170 58)" stroke="#14b8a6" opacity=".4"><ellipse rx="14" ry="18" fill="#14b8a6" fill-opacity=".14"/><path d="M-3,18 L3,18 L0,23 Z"/><path d="M0,23 C-6,32 6,40 0,50"/></g>'
+ + '<g transform="translate(64 176) rotate(14)" stroke="#8b5cf6" opacity=".38"><rect x="-14" y="-14" width="28" height="28" rx="3"/><rect x="-5" y="-5" width="10" height="10" fill="#ffc83d" fill-opacity=".5" stroke="none"/></g>'
+ + '<g transform="translate(176 182) rotate(40) scale(.8)" stroke="#ff7a45" opacity=".42"><path d="M0,-28 L6,-14 L18,-18 L13,-4 L26,0 L12,8 L16,22 L2,16 L0,30 L-2,16 L-16,22 L-12,8 L-26,0 L-13,-4 L-18,-18 L-6,-14 Z"/></g>'
+ + '<circle cx="118" cy="112" r="3.5" fill="#ffc83d" fill-opacity=".6" stroke="none"/><circle cx="14" cy="122" r="2.5" fill="#ff4f8b" fill-opacity=".45" stroke="none"/><circle cx="214" cy="124" r="2.5" fill="#14b8a6" fill-opacity=".5" stroke="none"/></svg>';
+const toUrl = svg => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+document.documentElement.style.setProperty('--mosaic', toUrl(makeMosaic()));
+document.documentElement.style.setProperty('--pattern', toUrl(PATTERN));
+
+const SYMS = {balloon:[40,90], leaf1:[48,64], maple:[60,74], fern:[40,68], square:[40,40]};
+const DECOR = {
+  page: [
+    {s:'balloon', x:'13%', t:6,   w:38, c:'#ffc83d', r:-8, bob:1},
+    {s:'balloon', x:'29%', t:-6,  w:34, c:'#ff4f8b', r:6,  bob:1},
+    {s:'balloon', x:'45%', t:4,   w:42, c:'#14b8a6', r:-4, bob:1},
+    {s:'balloon', x:'61%', t:-2,  w:36, c:'#ff7a45', r:9,  bob:1},
+    {s:'square',  x:'73%', t:20,  w:26, c:'#fff',    r:18},
+    {s:'maple',   x:'12%', b:-22, w:56, c:'#fff',    r:-18},
+    {s:'leaf1',   x:'32%', b:-24, w:44, c:'#fff',    r:14},
+    {s:'fern',    x:'52%', b:-26, w:46, c:'#fff',    r:-8},
+    {s:'maple',   x:'72%', b:-22, w:52, c:'#ffe27a', r:22},
+    {s:'square',  x:'91%', b:8,   w:22, c:'#fff',    r:-12}
+  ],
+  stage: [
+    {s:'leaf1', x:'-4%', t:-3, w:56, c:'#fff',    r:-40},
+    {s:'maple', x:'86%', t:-5, w:58, c:'#ffe27a', r:28},
+    {s:'fern',  x:'-3%', b:-4, w:50, c:'#ffe27a', r:-130},
+    {s:'leaf1', x:'88%', b:-3, w:52, c:'#fff',    r:130}
+  ]
+};
+function decorHTML(list){
+  return list.map(d => {
+    const h = Math.round(d.w * SYMS[d.s][1] / SYMS[d.s][0]);
+    const pos = 'left:' + d.x + ';' + (d.t !== undefined ? 'top:' + d.t + 'px;' : 'bottom:' + d.b + 'px;');
+    return '<svg class="d' + (d.bob ? ' bob' : '') + '" width="' + d.w + '" height="' + h + '" style="' + pos + 'color:' + d.c + ';--r:' + d.r + 'deg" aria-hidden="true" focusable="false"><use href="#s-' + d.s + '"/></svg>';
+  }).join('');
+}
+document.querySelectorAll('[data-decor]').forEach(el => { el.innerHTML = decorHTML(DECOR[el.dataset.decor]); });
+
+/* ---------- my profile sticker ---------- */
+let mfName = '';
+function avatarInto(el, p){
+  el.textContent = '';
+  if(p.img){ const i = document.createElement('img'); i.src = imgSrc(p.img); i.alt = ''; el.append(i); }
+  else { const s = document.createElement('span'); s.textContent = ((p.name || 'A').trim().charAt(0) || 'A').toUpperCase(); el.append(s); }
+}
+function renderMe(){ document.querySelectorAll('.me').forEach(b => avatarInto(b, profile)); }
+function meRow(label, text, cls){
+  const d = document.createElement('div'); d.className = 'meRow';
+  const l = document.createElement('p'); l.className = 'lab'; l.textContent = label;
+  const t = document.createElement('p'); if(cls) t.className = cls; t.textContent = text;
+  d.append(l, t); return d;
+}
+function openMe(){
+  avatarInto($('meAv'), profile);
+  $('meName').textContent = profile.name || 'Anuj Sharma';
+  $('meBatch').hidden = !profile.batch; $('meBatch').textContent = 'Batch ' + profile.batch;
+  const rows = [];
+  if(profile.course) rows.push(meRow('College / course', profile.course));
+  if(profile.hobbies) rows.push(meRow('Hobbies', profile.hobbies));
+  if(profile.about.trim()) rows.push(meRow('About me', profile.about, 'thought'));
+  $('meRows').replaceChildren(...rows);
+  applyRole();
+  openDlg($('meDlg'));
+}
+const mfPreview = () => avatarInto($('mfAv'), {img: mfImg ? (mfImg.data || mfImg.ref) : '', name: $('mfName').value});
+function openMeForm(){
+  if(!isAdmin()) return;
+  closeDlg($('meDlg'));
+  mfImg = profile.img ? {ref: profile.img} : null;
+  $('mfName').value = profile.name; $('mfCourse').value = profile.course; $('mfBatch').value = profile.batch;
+  $('mfHobbies').value = profile.hobbies; $('mfAbout').value = profile.about; $('mfErr').textContent = '';
+  $('mfSave').disabled = false;
+  mfPreview();
+  openDlg($('meForm'));
+}
+document.querySelectorAll('.me').forEach(b => b.onclick = openMe);
+$('meClose').onclick = () => closeDlg($('meDlg'));
+$('meEdit').onclick = openMeForm;
+$('mfPick').onclick = () => $('mfFile').click();
+$('mfFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(!f) return;
+  try{ mfImg = {data: await shrink(f, 500)}; mfPreview(); $('mfErr').textContent = ''; }
+  catch(err){ $('mfErr').textContent = 'Could not open that photo. Please use JPG or PNG.'; }
+};
+$('mfClear').onclick = () => { mfImg = null; mfPreview(); };
+$('mfCancel').onclick = () => closeDlg($('meForm'));
+$('mfSave').onclick = async () => {
+  if(!isAdmin()) return;
+  const name = $('mfName').value.trim();
+  if(!name){ $('mfErr').textContent = 'Please type your name.'; return; }
+  $('mfSave').disabled = true;
+  try{
+    requireToken();
+    let img = mfImg ? (mfImg.ref || '') : '';
+    if(mfImg && mfImg.data){ $('mfErr').textContent = 'Uploading photo...'; img = await uploadPhoto(mfImg.data, 'Update profile photo'); }
+    const old = profile.img;
+    $('mfErr').textContent = 'Saving...';
+    await saveState(n => {
+      Object.assign(n.profile, {name, course: $('mfCourse').value.trim(), batch: $('mfBatch').value.trim(),
+        hobbies: $('mfHobbies').value.trim(), about: $('mfAbout').value, img});
+    });
+    if(old && old !== img) deletePhotos([old]);
+    closeDlg($('meForm')); openMe();
+  }catch(err){ $('mfErr').textContent = describeError(err); }
+  finally{ $('mfSave').disabled = false; }
+};
+
+/* ---------- admin setup (connect to your GitHub website) ---------- */
+function openSetup(){
+  $('suRepo').value = CFG.owner && CFG.repo ? CFG.owner + '/' + CFG.repo : '';
+  $('suBranch').value = CFG.branch || 'main';
+  $('suToken').value = ''; $('suToken').placeholder = tokenGet() ? 'Saved on this browser — leave blank to keep it' : 'github_pat_...';
+  $('suErr').textContent = '';
+  openDlg($('setupDlg'));
+}
+$('setupBtn').onclick = () => { if(isAdmin()) openSetup(); };
+$('suCancel').onclick = () => closeDlg($('setupDlg'));
+$('suForget').onclick = () => { tokenClear(); updateRepoStatus(); closeDlg($('setupDlg')); toast('Token removed from this device.'); };
+$('suSave').onclick = async () => {
+  const m = $('suRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '').match(/^([\w.-]+)\/([\w.-]+)$/);
+  if(!m){ $('suErr').textContent = 'Type the repository like yourname/anuj-diary.'; return; }
+  const token = $('suToken').value.trim() || tokenGet();
+  if(!token){ $('suErr').textContent = 'Please paste your GitHub token.'; return; }
+  const branch = $('suBranch').value.trim() || 'main';
+  $('suSave').disabled = true; $('suErr').textContent = 'Checking...';
+  try{
+    const r = await fetch('https://api.github.com/repos/' + m[1] + '/' + m[2], {headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'}});
+    if(!r.ok) throw await apiError(r);
+    const info = await r.json();
+    if(info.permissions && info.permissions.push === false){ $('suErr').textContent = 'This token can only read. Give it "Contents: Read and write".'; return; }
+    CFG = {owner: m[1], repo: m[2], branch}; tokenSet(token);
+    try{ localStorage.setItem('diaryRepo', JSON.stringify(CFG)); }catch(e){}
+    closeDlg($('setupDlg')); updateRepoStatus(); toast('Connected.');
+    await refreshAuthed();
+  }catch(e){ $('suErr').textContent = describeError(e); }
+  finally{ $('suSave').disabled = false; }
+};
+
+/* ---------- import an old backup file (from the earlier computer version) ---------- */
+function legacyClean(m){
+  const o = {id: idOk(m.id) ? m.id : newPersonId(), section: (m.section === 'cs' || m.section === 'evs') ? 'students' : m.section,
+    name: str(m.name, 60), note: str(m.note, 4000), subject: str(m.subject, 40), added: Number(m.added) || Date.now()};
+  const cls = m.section === 'cs' ? 'CS' : m.section === 'evs' ? 'EVS' : m.cls;
+  if(o.section === 'students') o.cls = ['CS','EVS','Other'].indexOf(cls) >= 0 ? cls : 'Other';
+  const list = Array.isArray(m.imgs) ? m.imgs : (typeof m.img === 'string' ? [m.img] : []);
+  o.data = list.filter(x => typeof x === 'string' && /^data:image\/jpeg;base64,/.test(x)).slice(0, MAX_PHOTOS);
+  return o;
+}
+$('importBtn').onclick = () => { if(isAdmin()) $('importFile').click(); };
+$('importFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(!f || !isAdmin()) return;
+  const btn = $('importBtn'), label = btn.textContent; btn.disabled = true;
+  try{
+    requireToken();
+    const data = JSON.parse(await f.text());
+    if(!Array.isArray(data)) throw fail('This is not a diary backup file.');
+    const people = data.filter(m => m && typeof m === 'object' && m.id !== '__profile').map(legacyClean)
+      .filter(p => (p.section === 'teachers' || p.section === 'students') && p.data.length);
+    const pr = data.find(m => m && m.id === '__profile');
+    const prData = pr && typeof pr.img === 'string' && /^data:image\/jpeg;base64,/.test(pr.img) ? pr.img : '';
+    if(!people.length && !pr) throw fail('No people were found in this file.');
+    const total = people.reduce((s, p) => s + p.data.length, 0) + (prData ? 1 : 0); let done = 0;
+    for(const p of people){
+      p.imgs = [];
+      for(const d of p.data){ btn.textContent = 'Uploading ' + (++done) + ' of ' + total + '...'; p.imgs.push(await uploadPhoto(d, 'Import photo')); }
+      delete p.data;
+    }
+    let prImg = '';
+    if(prData){ btn.textContent = 'Uploading ' + (++done) + ' of ' + total + '...'; prImg = await uploadPhoto(prData, 'Import profile photo'); }
+    btn.textContent = 'Saving...';
+    await saveState(n => {
+      const have = {}; n.people.forEach(x => { have[x.id] = 1; });
+      people.forEach(p => { if(!have[p.id]) n.people.push(p); });
+      if(pr && !n.profile.course && !n.profile.hobbies && !n.profile.about && !n.profile.img){
+        Object.assign(n.profile, {name: str(pr.name, 60) || n.profile.name, course: str(pr.course, 80), batch: str(pr.batch, 20),
+          hobbies: str(pr.hobbies, 80), about: str(pr.about, 4000), img: prImg});
+      }
+    });
+    toast(people.length + ' people imported.');
+  }catch(err){ toast(err instanceof SyntaxError ? 'This is not a diary backup file.' : describeError(err)); }
+  finally{ btn.disabled = false; btn.textContent = label; }
+};
+
+/* ---------- start ---------- */
+renderMe();
+loadPublic();
+</script>
+</body>
+</html>
